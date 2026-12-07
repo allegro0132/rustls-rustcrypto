@@ -17,6 +17,7 @@ rust-version = "1.87"
 # Ensure all dependencies + feats are mapped to crate features for correct usage
 # default features often have std breaking no_std and potentially other unwanted
 [dependencies]
+p521 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 aead = { version = "0.6", default-features = false }
 aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc"] }
 chacha20poly1305 = { version = "0.11", default-features = false }
@@ -40,6 +41,8 @@ signature = { version = "3", default-features = false }
 x25519-dalek = { version = "3", default-features = false }
 
 [features]
+owned-record-rx = ["alloc", "aes-gcm/eip197-backend"]
+eip197-backend = ["aes-gcm/eip197-backend"]
 default = ["std", "tls12", "zeroize"]
 logging = ["rustls/logging"]
 tls12 = ["rustls/tls12"]
